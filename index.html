@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENZO "BOLINHO" | LFT Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Linha de Varredura Tática (Efeito de Interface de Jogo) -->
+    <div class="scanline"></div>
+    <div class="tactical-grid-bg"></div>
+
+    <!-- Background Interativo de Partículas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Barra de Navegação Superior -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <svg viewBox="0 0 100 100" class="riot-icon">
+                    <path d="M10 25 L45 10 L45 90 L10 75 Z M55 10 L90 25 L90 75 L55 90 Z" fill="currentColor"/>
+                </svg>
+                <span>ENZO // PRO PROFILE</span>
+            </a>
+            <div class="nav-status">
+                <span class="pulse-indicator"></span>
+                <span class="status-text">DISPONÍVEL PARA TIMES (LFT)</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#history">História</a></li>
+                <li><a href="#stats">Estatísticas</a></li>
+                <li><a href="#objectives">Objetivos</a></li>
+                <li><a href="#contact" class="nav-cta">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Seção Hero (Abertura Impactante) -->
+    <header id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-badge" data-text="PLAYER DISPONÍVEL">PLAYER DISPONÍVEL</div>
+            <h1 class="hero-title">ENZO <span class="glitch-text" data-text="CEZAR">CEZAR</span></h1>
+            <p class="hero-subtitle">De Primavera do Leste, Mato Grosso para os palcos mundiais do Valorant.</p>
+            
+            <div class="hero-meta-grid">
+                <div class="meta-item">
+                    <span class="meta-label">RANK ATUAL</span>
+                    <span class="meta-value tier-diamond">DIAMANTE 1</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">FUNÇÃO</span>
+                    <span class="meta-value">DUELISTA / FLEX</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">AGENTE PRINCIPAL</span>
+                    <span class="meta-value">RAZE / CLOVE</span>
+                </div>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#stats" class="btn btn-primary">Ver Estatísticas</a>
+                <a href="#contact" class="btn btn-secondary">Recrutar Atleta</a>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <span>SCROLL PARA ANALISAR</span>
+            <div class="arrow"></div>
+        </div>
+    </header>
+
+    <!-- Seção História / Linha do Tempo -->
+    <section id="history" class="section history-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-index">01 // TRACK RECORD</span>
+                <h2 class="section-title">TODA HISTÓRIA COMEÇA DE ALGUM LUGAR</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="timeline">
+                <!-- Marco 1 -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">AOS 13 ANOS</div>
+                        <h3>O Ponto de Partida Oculto</h3>
+                        <p>A paixão pelo cenário competitivo e pelo VCT batia forte, mas a realidade esbarrava nas limitações técnicas. Em Mato Grosso, a jornada começou com um setup extremamente defasado, um PC antigo que mal conseguia iniciar o cliente de jogo de forma estável.</p>
+                        <span class="tag">MATO GROSSO</span>
+                    </div>
+                </div>
+
+                <!-- Marco 2 -->
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">PRIMEIRO UPGRADE</div>
+                        <h3>O Despertar do Hardware</h3>
+                        <p>Através de foco e determinação para mudar o cenário, o primeiro upgrade no setup foi realizado. Com as peças certas e o sistema otimizado, o cliente do Valorant finalmente rodou fluido, transformando o desejo de competir em uma realidade prática nas telas.</p>
+                        <span class="tag">EVOLUÇÃO</span>
+                    </div>
+                </div>
+
+                <!-- Marco 3 -->
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-date">PRIMEIRO RANK</div>
+                        <h3>A Base de Bronze</h3>
+                        <p>Nenhuma escalada profissional começa no topo. O primeiro posicionamento oficial do sistema de matchmaking da Riot apontou o rank de <strong>Bronze</strong>. Esse momento serviu como linha de base para calibrar a rotina rígida de mira, o estudo tático de mapas e posicionamento.</p>
+                        <span class="tag-rank bronze">RANK: BRONZE</span>
+                    </div>
+                </div>
+
+                <!-- Marco 4 -->
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-date">PRESENTE</div>
+                        <h3>O Diamante Polido</h3>
+                        <p>Fruto de consistência mecânica, leitura analítica de jogo e liderança interna, o teto subiu de forma drástica. Hoje estabilizado no elo <strong>Diamante 1</strong>, dominando movimentações avançadas de Raze e utilitárias decisivas de Clove.</p>
+                        <span class="tag-rank diamond">RANK: DIAMANTE 1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Dashboard de Estatísticas Avançadas -->
+    <section id="stats" class="section stats-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-index">02 // DATA ANALYSIS</span>
+                <h2 class="section-title">NÚMEROS NÃO MENTEM: PERFORMANCE</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="dashboard-wrapper">
+                <!-- Abas do Dashboard -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" data-tab="overview">GERAL & COMBATE</button>
+                    <button class="tab-btn" data-tab="agents">AGENTES MAIS JOGADOS</button>
+                    <button class="tab-btn" data-tab="weapons">DESEMPENHO COM ARMAS</button>
+                    <button class="tab-btn" data-tab="maps">DESEMPENHO POR MAPA</button>
+                </div>
+
+                <!-- Conteúdo 1: Geral -->
+                <div class="tab-content active" id="overview">
+                    <div class="stats-grid-main">
+                        <div class="stat-box-large">
+                            <span class="box-label">DANO POR RODADA (ADR)</span>
+                            <div class="box-value-container">
+                                <span class="box-value count-up" data-target="170.5">0</span>
+                                <span class="box-percentage text-red">TOP 9% DO MUNDO</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 91%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-box-large">
+                            <span class="box-label">AVERAGE COMBAT SCORE (ACS)</span>
+                            <div class="box-value-container">
+                                <span class="box-value count-up" data-target="253.9">0</span>
+                                <span class="box-percentage text-red">TOP 12% DO MUNDO</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-box-large">
+                            <span class="box-label">K/D RATIO GENERAL</span>
+                            <div class="box-value-container">
+                                <span class="box-value count-up" data-target="1.20">0</span>
+                                <span class="box-percentage text-red">TOP 14% DO MUNDO</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 86%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-grid-secondary">
+                        <div class="stat-card-small">
+                            <span class="small-label">KILLS TOTAIS</span>
+                            <span class="small-value count-up" data-target="967">0</span>
+                        </div>
+                        <div class="stat-card-small">
+                            <span class="small-label">DEATHS TOTAIS</span>
+                            <span class="small-value count-up" data-target="804">0</span>
+                        </div>
+                        <div class="stat-card-small">
+                            <span class="small-label">HEADSHOT %</span>
+                            <span class="small-value"><span class="count-up" data-target="25.4">0</span>%</span>
+                        </div>
+                        <div class="stat-card-small">
+                            <span class="small-label">FIRST BLOODS</span>
+                            <span class="small-value count-up" data-target="114">0</span>
+                        </div>
+                        <div class="stat-card-small">
+                            <span class="small-label">ACES REALIZADOS</span>
+                            <span class="small-value count-up" data-target="6">0</span>
+                        </div>
+                        <div class="stat-card-small">
+                            <span class="small-label">HORAS EM GRIND</span>
+                            <span class="small-value"><span class="count-up" data-target="29">0</span>H+</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo 2: Agentes -->
+                <div class="tab-content" id="agents">
+                    <div class="list-container">
+                        <div class="list-item-header">
+                            <div>AGENTE</div>
+                            <div>PARTIDAS</div>
+                            <div>WIN RATE</div>
+                            <div>EFICIÊNCIA TÁTICA</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>JETT</strong></div>
+                            <div class="item-value">51 Partidas</div>
+                            <div class="item-value text-green">54.9%</div>
+                            <div class="item-progress"><div class="row-bar" style="width: 54.9%"></div></div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>RAZE</strong></div>
+                            <div class="item-value">47 Partidas</div>
+                            <div class="item-value text-green">51.1%</div>
+                            <div class="item-progress"><div class="row-bar" style="width: 51.1%"></div></div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>REYNA</strong></div>
+                            <div class="item-value">32 Partidas</div>
+                            <div class="item-value">46.9%</div>
+                            <div class="item-progress"><div class="row-bar" style="width: 46.9%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo 3: Armas -->
+                <div class="tab-content" id="weapons">
+                    <div class="list-container">
+                        <div class="list-item-header">
+                            <div>ARMAMENTO</div>
+                            <div>KILLS</div>
+                            <div>DEATHS</div>
+                            <div>K/D RATIO</div>
+                            <div>ESTADO DE ANÁLISE</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>VANDAL</strong></div>
+                            <div class="item-value">510</div>
+                            <div class="item-value">324</div>
+                            <div class="item-value text-green">1.57</div>
+                            <div class="item-status text-green">ARMA PRINCIPAL // CONFORTO TOTAL</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>PHANTOM</strong></div>
+                            <div class="item-value">145</div>
+                            <div class="item-value">167</div>
+                            <div class="item-value text-red">0.87</div>
+                            <div class="item-status text-red">AJUSTAR USO EM LONGAS DISTÂNCIAS</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>BULLDOG</strong></div>
+                            <div class="item-value">83</div>
+                            <div class="item-value">22</div>
+                            <div class="item-value text-green">3.77</div>
+                            <div class="item-status text-green">EXCELENTE EM SEGUNDOS ROUNDS / FORÇADOS</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>CLASSIC</strong></div>
+                            <div class="item-value">46</div>
+                            <div class="item-value">18</div>
+                            <div class="item-value text-green">2.56</div>
+                            <div class="item-status text-green">ALTA PRECISÃO EM PISTOL ROUNDS / ECOS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conteúdo 4: Mapas -->
+                <div class="tab-content" id="maps">
+                    <div class="list-container">
+                        <div class="list-item-header">
+                            <div>MAPA DO SERVIDOR</div>
+                            <div>WIN RATE</div>
+                            <div>HISTÓRICO (W - L)</div>
+                            <div>AGENTE PRINCIPAL</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>PEARL</strong></div>
+                            <div class="item-value text-green">100%</div>
+                            <div class="item-value">4W - 0L</div>
+                            <div class="item-value">JETT</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>FRACTURE</strong></div>
+                            <div class="item-value text-green">72.7%</div>
+                            <div class="item-value">8W - 3L</div>
+                            <div class="item-value">RAZE / REYNA</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>LOTUS</strong></div>
+                            <div class="item-value">50.0%</div>
+                            <div class="item-value">6W - 6L</div>
+                            <div class="item-value">RAZE</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>HAVEN</strong></div>
+                            <div class="item-value text-red">42.9%</div>
+                            <div class="item-value">3W - 4L</div>
+                            <div class="item-value">JETT / OMEN / RAZE</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>ASCENT</strong></div>
+                            <div class="item-value text-red">42.9%</div>
+                            <div class="item-value">3W - 4L</div>
+                            <div class="item-value">REYNA / JETT</div>
+                        </div>
+                        <div class="list-item-row">
+                            <div class="item-name"><strong>SPLIT</strong></div>
+                            <div class="item-value text-red">28.6%</div>
+                            <div class="item-value">2W - 5L</div>
+                            <div class="item-value">RAZE</div>
+                        </div>
+                        <div class="list-item-row bg-danger-row">
+                            <div class="item-name"><strong>BREEZE</strong></div>
+                            <div class="item-value text-red">12.5%</div>
+                            <div class="item-value">1W - 7L</div>
+                            <div class="item-value">JETT (ZONA DE PERIGO // EM ESTUDO)</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Objetivos / Carreira -->
+    <section id="objectives" class="section objectives-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-index">03 // CAREER GOALS</span>
+                <h2 class="section-title">O ROTEIRO ATÉ O TROFÉU DO CHAMPIONS</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="objectives-grid">
+                <div class="objective-card">
+                    <div class="obj-number">01</div>
+                    <h3>Quebrar a Barreira do Radiante</h3>
+                    <p>Subir o elo individual nas filas ranqueadas mais altas para enfrentar de forma diária os pro players consolidando a leitura rápida de setups complexos.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-number">02</div>
+                    <h3>Ingressar e Dominar o VCB</h3>
+                    <p>Atuar no Valorant Challengers Brazil por uma equipe estruturada, se adaptando à rotina técnica de treinos táticos, análise de VODs e competições sob extrema pressão.</p>
+                </div>
+                <div class="objective-card">
+                    <div class="obj-number">03</div>
+                    <h3>Contratação por uma Organização Tier 1</h3>
+                    <p>Ser a peça fundamental na escalação de um time de grande porte do ecossistema global da Riot Games, performando com estabilidade emocional e mecânica.</p>
+                </div>
+                <div class="objective-card highlight">
+                    <div class="obj-number">04</div>
+                    <h3>Erguer o Troféu do VCT Champions</h3>
+                    <p>O objetivo final da linha de chegada. Disputar o palco mundial do Champions e cravar o nome na história do FPS mundial através de dedicação e rotina impecáveis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Contato Completa -->
+    <section id="contact" class="section contact-section">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-index">04 // RECRUITMENT</span>
+                <h2 class="section-title">ABRA CONVERSA TÁTICA / ENTRAR EM CONTATO</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>ESTÁ MONTANDO UM TIME OU PROJETO?</h3>
+                    <p>Estou ativamente analisando propostas de organizações, times montados que visam o classificatório aberto do VCB e parcerias competitivas que sigam a mesma mentalidade de alta performance.</p>
+                    
+                    <div class="contact-channels">
+                        <div class="channel-item">
+                            <span class="channel-label">E-MAIL OFICIAL</span>
+                            <a href="mailto:susienzotrentin@gmail.com" class="channel-value">susienzotrentin@gmail.com</a>
+                        </div>
+                        <div class="channel-item">
+                            <span class="channel-label">DISCORD DISPONÍVEL</span>
+                            <span class="channel-value">bolinho_br11 (Bolinhorbr11)</span>
+                        </div>
+                        <div class="channel-item">
+                            <span class="channel-label">LOCALIZAÇÃO</span>
+                            <span class="channel-value">Primavera do Leste, MT - Brasil</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form id="lft-form" class="modern-form">
+                        <div class="form-group">
+                            <label for="org-name">Nome da Organização / Line-up</label>
+                            <input type="text" id="org-name" required placeholder="Ex: Draft Five Esports">
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-email">Seu E-mail de Contato</label>
+                            <input type="email" id="contact-email" required placeholder="Ex: coach@esports.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="proposal-text">Proposta de Treino / Mensagem Tática</label>
+                            <textarea id="proposal-text" rows="5" required placeholder="Descreva o projeto, horários de treino (scrims) e objetivos da line..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-submit">Enviar Proposta via E-mail</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="main-footer">
+        <p>&copy; 2026 ENZO CEZAR. Desenvolvido para Alta Performance Competitiva. Todos os direitos reservados à gameplay.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+/* ==========================================================================
+   VCT CYBER-GRUNGE DESIGN SYSTEM (INSPIRED BY image_774f3e.jpg & image_774f56.jpg)
+   ========================================================================== */
+:root {
+    --color-bg-void: #0a0a0c;       /* O preto absoluto das extremidades das artes */
+    --color-bg-ash: #121316;        /* Cinza carvão texturizado dos blocos de conteúdo */
+    --color-bg-card: #18191d;       /* Cards internos e containers de tabelas */
+    --color-vct-orange: #ff4a00;    /* O laranja incandescente e destrutivo principal */
+    --color-vct-glow: rgba(255, 74, 0, 0.35);
+    --color-text-pure: #ffffff;     /* Branco puro para títulos de alto impacto */
+    --color-text-raw: #dbdedf;      /* Off-white dos textos descritivos */
+    --color-text-dark: #4a4d53;     /* Elementos secundários apagados */
+    --color-tier-diamond: #b57cff;  /* Roxo neon extraído do card Diamante 1 */
+    --color-tier-bronze: #e28743;   /* Bronze puro da sua primeira insígnia */
+    --color-success: #00ffa3;       /* Verde radiante para indicadores ativos */
+    --font-display: 'Impact', 'Arial Black', -apple-system, sans-serif;
+    --font-sans: 'Segoe UI', Roboto, Helvetica, sans-serif;
+    --transition-raw: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* ==========================================================================
+   BASE & RAW RESET
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--color-bg-void);
+    color: var(--color-text-raw);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+/* Scrollbar de Arena */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-bg-void);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-vct-orange);
+    border: 2px solid var(--color-bg-void);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-pure);
+}
+
+/* ==========================================================================
+   TACTICAL ATMOSPHERE & BACKGROUNDS
+   ========================================================================== */
+.scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(10, 10, 12, 0) 50%, rgba(0, 0, 0, 0.4) 50%);
+    z-index: 9999;
+    background-size: 100% 6px;
+    pointer-events: none;
+    opacity: 0.35;
+}
+
+.tactical-grid-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, rgba(255, 74, 0, 0.02) 1px, transparent 1px), 
+        linear-gradient(to bottom, rgba(255, 74, 0, 0.02) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   NAVBAR (INTERFACE DE COMANDO)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(10, 10, 12, 0.95);
+    border-bottom: 2px solid var(--color-vct-orange);
+    z-index: 1000;
+    padding: 20px 0;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.8);
+}
+
+.nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    color: var(--color-text-pure);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.riot-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 15px;
+    color: var(--color-vct-orange);
+}
+
+.nav-status {
+    display: flex;
+    align-items: center;
+    background: rgba(0, 255, 163, 0.05);
+    padding: 8px 16px;
+    border: 1px solid var(--color-success);
+    clip-path: polygon(0 0, 100% 0, 95% 100%, 5% 100%);
+}
+
+.pulse-indicator {
+    width: 10px;
+    height: 10px;
+    background-color: var(--color-success);
+    border-radius: 50%;
+    margin-right: 10px;
+    animation: tacticalPulse 1.5s infinite;
+}
+
+@keyframes tacticalPulse {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 12px var(--color-success); }
+    100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+.status-text {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--color-success);
+    letter-spacing: 1.5px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-links li a {
+    color: var(--color-text-raw);
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-raw);
+}
+
+.nav-links li a:hover {
+    color: var(--color-vct-orange);
+    background: rgba(255, 74, 0, 0.05);
+}
+
+.nav-links li a.nav-cta {
+    border: 2px solid var(--color-vct-orange);
+    color: var(--color-text-pure);
+    background-color: rgba(255, 74, 0, 0.1);
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+
+.nav-links li a.nav-cta:hover {
+    background-color: var(--color-vct-orange);
+    color: var(--color-bg-void);
+    box-shadow: 0 0 20px var(--color-vct-glow);
+}
+
+/* ==========================================================================
+   HERO / CABEÇALHO GIGANTE (BRUTALISTA)
+   ========================================================================== */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 150px 20px 80px 20px;
+    z-index: 3;
+    text-align: center;
+}
+
+.hero-badge {
+    background-color: var(--color-vct-orange);
+    color: var(--color-text-pure);
+    font-family: var(--font-display);
+    padding: 8px 24px;
+    font-size: 1.1rem;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.5);
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: 7rem; /* Gigante e Impactante */
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+    color: var(--color-text-pure);
+    letter-spacing: -2px;
+}
+
+.hero-title span {
+    color: var(--color-vct-orange);
+    display: block;
+    text-shadow: 0 0 30px var(--color-vct-glow);
+}
+
+.hero-subtitle {
+    font-size: 1.4rem;
+    color: var(--color-text-raw);
+    max-width: 800px;
+    margin-bottom: 60px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Grid de Metas / Status Lateral */
+.hero-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 260px);
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.meta-item {
+    background: var(--color-bg-ash);
+    border: 2px solid rgba(255, 74, 0, 0.15);
+    padding: 25px 20px;
+    position: relative;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+}
+
+.meta-item::before {
+    content: '///';
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    font-size: 0.7rem;
+    color: var(--color-vct-orange);
+    letter-spacing: 1px;
+}
+
+.meta-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-dark);
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.meta-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tier-diamond { 
+    color: var(--color-tier-diamond); 
+    text-shadow: 0 0 15px rgba(181, 124, 255, 0.4); 
+}
+
+/* Sistema de Botões de Combate */
+.hero-actions {
+    display: flex;
+    gap: 25px;
+}
+
+.btn {
+    padding: 20px 45px;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 2px;
+    transition: var(--transition-raw);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--color-vct-orange);
+    color: var(--color-text-pure);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+    box-shadow: 0 5px 15px rgba(255, 74, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-text-pure);
+    color: var(--color-bg-void);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px var(--color-vct-glow);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-text-pure);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    clip-path: polygon(15px 0, 100% 0, 100% 100%, 0 100%, 0 15px);
+}
+
+.btn-secondary:hover {
+    border-color: var(--color-vct-orange);
+    background-color: rgba(255, 74, 0, 0.1);
+    color: var(--color-vct-orange);
+}
+
+.scroll-down {
+    position: absolute;
+    bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--color-text-dark);
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   ARQUITETURA DE SEÇÃO PADRÃO
+   ========================================================================== */
+.section {
+    padding: 140px 0;
+    position: relative;
+    z-index: 3;
+}
+
+.section-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.section-header {
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.section-index {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--color-vct-orange);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 3.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-text-pure);
+}
+
+.title-line {
+    width: 100px;
+    height: 6px;
+    background-color: var(--color-vct-orange);
+    margin-top: 20px;
+}
+
+/* ==========================================================================
+   TIMELINE GRUNGE (A JORNADA DE MATO GROSSO AO VCB)
+   ========================================================================== */
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: rgba(255, 74, 0, 0.15);
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.timeline-item {
+    padding: 20px 50px;
+    position: relative;
+    background-color: transparent;
+    width: 50%;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    right: -8px;
+    background-color: var(--color-bg-void);
+    border: 4px solid var(--color-vct-orange);
+    top: 35px;
+    z-index: 5;
+    transform: rotate(45deg);
+}
+
+.left { left: 0; }
+.right { left: 50%; }
+.right::after { left: -8px; }
+
+.timeline-content {
+    padding: 40px;
+    background-color: var(--color-bg-ash);
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.03);
+    border-top: 4px solid var(--color-vct-orange);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.timeline-content h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: var(--color-text-pure);
+    letter-spacing: 0.5px;
+}
+
+.timeline-content p {
+    font-size: 1.05rem;
+    color: var(--color-text-raw);
+    line-height: 1.6;
+}
+
+.timeline-date {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-vct-orange);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+.tag, .tag-rank {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tag { 
+    background: rgba(255,255,255,0.05); 
+    color: var(--color-text-raw); 
+}
+.tag-rank.bronze { 
+    background: rgba(226, 135, 67, 0.15); 
+    color: var(--color-tier-bronze); 
+    border: 1px solid var(--color-tier-bronze); 
+}
+.tag-rank.diamond { 
+    background: rgba(181, 124, 255, 0.15); 
+    color: var(--color-tier-diamond); 
+    border: 1px solid var(--color-tier-diamond); 
+}
+
+/* ==========================================================================
+   PAINEL DE DADOS OPERACIONAIS (ESTATÍSTICAS)
+   ========================================================================== */
+.dashboard-wrapper {
+    background-color: var(--color-bg-ash);
+    border: 2px solid rgba(255, 74, 0, 0.1);
+    padding: 50px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+}
+
+.dashboard-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 50px;
+    border-bottom: 3px solid rgba(255,255,255,0.05);
+    padding-bottom: 20px;
+}
+
+.tab-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-text-dark);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    padding: 15px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition-raw);
+    border-bottom: 4px solid transparent;
+    text-align: center;
+}
+
+.tab-btn:hover, .tab-btn.active {
+    color: var(--color-vct-orange);
+    border-bottom-color: var(--color-vct-orange);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: tacticalFade 0.4s ease-out;
+}
+
+@keyframes tacticalFade {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Grandes Indicadores Numericos */
+.stats-grid-main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.stat-box-large {
+    background: var(--color-bg-card);
+    padding: 40px 30px;
+    border: 1px solid rgba(255,255,255,0.02);
+    border-left: 5px solid var(--color-text-dark);
+    position: relative;
+}
+
+.stat-box-large.active-accent {
+    border-left-color: var(--color-vct-orange);
+}
+
+.box-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: var(--color-text-dark);
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.box-value-container {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.box-value {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--color-text-pure);
+}
+
+.box-percentage {
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.text-red { color: var(--color-vct-orange); }
+.text-green { color: var(--color-success); }
+
+.progress-bar-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.05);
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--color-vct-orange);
+    box-shadow: 0 0 10px var(--color-vct-glow);
+}
+
+.stats-grid-secondary {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 20px;
+}
+
+.stat-card-small {
+    background: var(--color-bg-card);
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+.small-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--color-text-dark);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.small-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: var(--color-text-pure);
+}
+
+/* Tabelas e Listas de Arsenais (Agentes, Armas, Mapas) */
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.list-item-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    padding: 15px 25px;
+    font-size: 0.8rem;
+    color: var(--color-text-dark);
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#weapons .list-item-header { grid-template-columns: 1.5fr 1fr 1fr 1fr 2.5fr; }
+#maps .list-item-header { grid-template-columns: 2fr 1fr 1.5fr 2.5fr; }
+
+.list-item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 2fr;
+    background: var(--color-bg-card);
+    padding: 22px 25px;
+    align-items: center;
+    border-left: 4px solid var(--color-text-dark);
+    transition: var(--transition-raw);
+}
+
+#weapons .list-item-row { grid-template-columns: 1.5fr 1fr 1fr 1fr 2.5fr; }
+#maps .list-item-row { grid-template-columns: 2fr 1fr 1.5fr 2.5fr; }
+
+.list-item-row:hover {
+    background: rgba(255, 74, 0, 0.03);
+    border-left-color: var(--color-vct-orange);
+    transform: scale(1.01);
+}
+
+.item-name { 
+    font-family: var(--font-display);
+    font-size: 1.4rem; 
+    letter-spacing: 1px;
+    color: var(--color-text-pure);
+    text-transform: uppercase;
+}
+.item-value { font-size: 1.1rem; font-weight: 700; color: var(--color-text-raw); }
+.item-status { font-family: var(--font-display); font-size: 1.1rem; color: var(--color-vct-orange); }
+
+.item-progress {
+    width: 100%;
+    height: 8px;
+    background: rgba(255,255,255,0.05);
+}
+
+.row-bar { 
+    height: 100%; 
+    background: var(--color-vct-orange); 
+    box-shadow: 0 0 8px var(--color-vct-glow);
+}
+.bg-danger-row { 
+    border-left-color: var(--color-tier-diamond); 
+}
+.bg-danger-row .row-bar {
+    background: var(--color-tier-diamond);
+    box-shadow: 0 0 8px rgba(181, 124, 255, 0.5);
+}
+
+/* ==========================================================================
+   METAS E DIRETRIZES DA CARREIRA (OBJECTIVES)
+   ========================================================================== */
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.objective-card {
+    background-color: var(--color-bg-ash);
+    padding: 45px 35px;
+    border: 2px solid rgba(255, 255, 255, 0.02);
+    position: relative;
+    transition: var(--transition-raw);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+}
+
+.objective-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-vct-orange);
+    box-shadow: 0 15px 35px rgba(255, 74, 0, 0.1);
+}
+
+.obj-number {
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    color: rgba(255, 74, 0, 0.03);
+    position: absolute;
+    top: 5px;
+    right: 25px;
+    line-height: 1;
+}
+
+.objective-card:hover .obj-number {
+    color: rgba(255, 74, 0, 0.08);
+}
+
+.objective-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    margin-top: 15px;
+    letter-spacing: 1px;
+    color: var(--color-text-pure);
+}
+
+.objective-card p {
+    font-size: 1rem;
+    color: var(--color-text-raw);
+    line-height: 1.5;
+}
+
+.objective-card.highlight {
+    background: linear-gradient(135deg, var(--color-bg-ash) 0%, rgba(255, 74, 0, 0.04) 100%);
+    border: 2px solid var(--color-vct-orange);
+}
+
+.objective-card.highlight h3 { 
+    color: var(--color-vct-orange); 
+    text-shadow: 0 0 10px var(--color-vct-glow);
+}
+
+/* ==========================================================================
+   SISTEMA DE CONTATO E RECRUTAMENTO (LFT FORM)
+   ========================================================================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    color: var(--color-text-pure);
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    color: var(--color-text-raw);
+    margin-bottom: 50px;
+}
+
+.contact-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.channel-item {
+    border-bottom: 2px solid rgba(255,255,255,0.03);
+    padding-bottom: 20px;
+}
+
+.channel-label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 900;
+    color: var(--color-text-dark);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.channel-value {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-text-pure);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: var(--transition-raw);
+}
+
+a.channel-value:hover { 
+    color: var(--color-vct-orange); 
+    text-shadow: 0 0 10px var(--color-vct-glow);
+}
+
+/* Formulário Brutalista */
+.modern-form {
+    background: var(--color-bg-ash);
+    padding: 50px;
+    border: 1px solid rgba(255,255,255,0.02);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+    border-top: 5px solid var(--color-vct-orange);
+}
+
+.form-group {
+    margin-bottom: 30px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    color: var(--color-text-raw);
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    background: var(--color-bg-void);
+    border: 2px solid rgba(255,255,255,0.08);
+    padding: 18px;
+    color: var(--color-text-pure);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: var(--transition-raw);
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-vct-orange);
+    box-shadow: 0 0 15px rgba(255, 74, 0, 0.1);
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--color-vct-orange);
+    color: var(--color-text-pure);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    padding: 22px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition-raw);
+}
+
+.btn-submit:hover {
+    background-color: var(--color-text-pure);
+    color: var(--color-bg-void);
+    box-shadow: 0 10px 30px var(--color-vct-glow);
+}
+
+/* ==========================================================================
+   FOOTER (RODAPÉ DA OPERAÇÃO)
+   ========================================================================== */
+.main-footer {
+    background-color: var(--color-bg-void);
+    padding: 50px 20px;
+    text-align: center;
+    border-top: 2px solid rgba(255,74,0,0.1);
+    font-size: 0.85rem;
+    color: var(--color-text-dark);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    position: relative;
+    z-index: 3;
+}
+
+/* ==========================================================================
+   MEDIA QUERIES DE ADAPTAÇÃO TÁTICA
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .hero-title { font-size: 5rem; }
+    .stats-grid-main { grid-template-columns: 1fr; }
+    .stats-grid-secondary { grid-template-columns: repeat(3, 1fr); }
+    .objectives-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+}
+
+@media (max-width: 768px) {
+    .nav-links, .nav-status { display: none; }
+    .hero-title { font-size: 3.5rem; }
+    .hero-meta-grid { grid-template-columns: 1fr; width: 100%; max-width: 300px; }
+    .timeline::after { left: 35px; }
+    .timeline-item { width: 100%; padding-left: 70px; padding-right: 20px; }
+    .timeline-item.right { left: 0; }
+    .timeline-item::after { left: 27px; right: auto; }
+    .timeline-item.right::after { left: 27px; }
+    .dashboard-tabs { grid-template-columns: repeat(2, 1fr); }
+    .stats-grid-secondary { grid-template-columns: repeat(2, 1fr); }
+    .objectives-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 2.5rem; }
+}
